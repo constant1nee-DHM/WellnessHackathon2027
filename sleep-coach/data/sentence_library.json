@@ -1,0 +1,1943 @@
+{
+  "library_version": 1,
+  "count": 100,
+  "parameters": {
+    "vector": [
+      "nights_with_data",
+      "avg_total_sleep_h",
+      "avg_sleep_latency_min",
+      "avg_latency_work_min",
+      "avg_waso_min",
+      "avg_wake_count",
+      "sleep_efficiency_pct",
+      "poor_nights",
+      "poor_nights_free",
+      "midpoint_work_h",
+      "midpoint_free_h",
+      "social_jetlag_h",
+      "midpoint_sd_h",
+      "wake_work_h",
+      "wake_free_h",
+      "avg_hr_min_bpm",
+      "avg_hrv_ms",
+      "avg_resp_rate",
+      "breathing_flag",
+      "avg_daylight_min",
+      "avg_steps",
+      "stress_avg",
+      "low_mood_avg",
+      "pain_avg",
+      "late_caffeine_days",
+      "alcohol_days",
+      "nap_days",
+      "hot_flush_days",
+      "reflux_days",
+      "crisis_any"
+    ],
+    "display": [
+      "midpoint_work",
+      "midpoint_free",
+      "wake_work",
+      "wake_free"
+    ],
+    "plan": [
+      "target_wake",
+      "start_wake",
+      "shift_min",
+      "days_to_target",
+      "light_start",
+      "light_end",
+      "target_bedtime",
+      "dim_from",
+      "usual_bedtime",
+      "wind_down_at",
+      "worry_time",
+      "caffeine_cutoff",
+      "get_up_after_min"
+    ],
+    "progress": [
+      "delta_latency_min",
+      "delta_waso_min",
+      "delta_midpoint_free_h",
+      "adherence_days",
+      "delta_latency_abs",
+      "delta_waso_abs",
+      "delta_midpoint_free_abs"
+    ]
+  },
+  "blocks": [
+    {
+      "id": "HL-01",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hl-healthy",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your week looks well balanced: {avg_total_sleep_h} hours of sleep a night on average, at steady times."
+    },
+    {
+      "id": "HL-02",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "social_jetlag_h",
+          ">=",
+          1
+        ]
+      ],
+      "group": "hl-healthy-jetlag",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep is in good shape overall. The one thing to watch is the later lie-ins at weekends."
+    },
+    {
+      "id": "HL-03",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hl-healthy",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Nothing in this week's data points to a sleep problem. Keep doing what you're doing."
+    },
+    {
+      "id": "HL-04",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hl-bc",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You sleep well on your own schedule, but your body clock runs later than your workdays allow."
+    },
+    {
+      "id": "HL-05",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_latency_work_min",
+          ">",
+          30
+        ]
+      ],
+      "group": "hl-bc-latency",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "On work nights you lay awake for about {avg_latency_work_min} minutes before sleep, yet on free days you dropped off quickly. That points to a late body clock rather than a problem with sleep itself."
+    },
+    {
+      "id": "HL-06",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hl-in",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You had trouble sleeping on {poor_nights} of {nights_with_data} nights, including nights without an alarm."
+    },
+    {
+      "id": "HL-07",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_waso_min",
+          ">",
+          30
+        ]
+      ],
+      "group": "hl-in",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep was broken this week, with about {avg_waso_min} minutes awake each night after first falling asleep."
+    },
+    {
+      "id": "HL-08",
+      "version": 1,
+      "section": "headline",
+      "outcomes": [
+        "body_clock",
+        "insomnia"
+      ],
+      "requires_all": true,
+      "when": [],
+      "group": "hl-both",
+      "priority": 0,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Two things are going on: a late body clock and broken sleep. The plan starts with your wake time, which helps both."
+    },
+    {
+      "id": "MT-01",
+      "version": 1,
+      "section": "meta",
+      "outcomes": [
+        "any",
+        "refer"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "mt-nights",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "This report is based on {nights_with_data} nights of watch data and your diary entries."
+    },
+    {
+      "id": "MT-02",
+      "version": 1,
+      "section": "meta",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "mt-next",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your next report arrives in 7 days."
+    },
+    {
+      "id": "SF-01",
+      "version": 1,
+      "section": "safety",
+      "outcomes": [
+        "refer"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "crisis_any",
+          "==",
+          1
+        ]
+      ],
+      "group": "sf-crisis",
+      "priority": 0,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "It sounds like things have been really hard lately. You don't have to deal with this alone: Samaritans are free to call on 116 123, day or night. If you are in immediate danger, call 999."
+    },
+    {
+      "id": "SF-02",
+      "version": 1,
+      "section": "safety",
+      "outcomes": [
+        "refer"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "breathing_flag",
+          "==",
+          1
+        ]
+      ],
+      "group": "sf-breathing",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your watch noticed signs of disturbed breathing during sleep. Please check this with your GP before starting a sleep plan, as breathing problems in sleep are treatable."
+    },
+    {
+      "id": "SF-03",
+      "version": 1,
+      "section": "safety",
+      "outcomes": [
+        "refer"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "pain_avg",
+          ">=",
+          2.5
+        ]
+      ],
+      "group": "sf-pain",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You mentioned a lot of pain this week. Pain can keep sleep broken whatever routine you follow, so it's worth raising with your GP."
+    },
+    {
+      "id": "SF-04",
+      "version": 1,
+      "section": "safety",
+      "outcomes": [
+        "refer"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "sf-paused",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep plan is paused for now. It will be here when you're ready."
+    },
+    {
+      "id": "FD-01",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_total_sleep_h",
+          "<",
+          6
+        ]
+      ],
+      "group": "fd-tst-low",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You slept {avg_total_sleep_h} hours a night on average, less than most adults need."
+    },
+    {
+      "id": "FD-02",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_total_sleep_h",
+          ">=",
+          7
+        ],
+        [
+          "avg_total_sleep_h",
+          "<=",
+          9
+        ]
+      ],
+      "group": "fd-tst-ok",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You averaged {avg_total_sleep_h} hours of sleep a night, within the 7 to 9 hours most adults need."
+    },
+    {
+      "id": "FD-03",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_sleep_latency_min",
+          ">",
+          30
+        ]
+      ],
+      "group": "fd-lat-high",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "On average it took you {avg_sleep_latency_min} minutes to fall asleep after going to bed."
+    },
+    {
+      "id": "FD-04",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_sleep_latency_min",
+          "<=",
+          20
+        ]
+      ],
+      "group": "fd-lat-ok",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You usually fell asleep within {avg_sleep_latency_min} minutes of going to bed."
+    },
+    {
+      "id": "FD-05",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_waso_min",
+          ">",
+          30
+        ]
+      ],
+      "group": "fd-waso-high",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You spent about {avg_waso_min} minutes awake during the night, across {avg_wake_count} wake-ups on average."
+    },
+    {
+      "id": "FD-06",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_waso_min",
+          "<=",
+          20
+        ]
+      ],
+      "group": "fd-waso-ok",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your nights were mostly unbroken, with about {avg_waso_min} minutes awake in total."
+    },
+    {
+      "id": "FD-07",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "sleep_efficiency_pct",
+          "<",
+          85
+        ]
+      ],
+      "group": "fd-eff-low",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You were asleep for {sleep_efficiency_pct}% of your time in bed; 85% or more is a common target."
+    },
+    {
+      "id": "FD-08",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "sleep_efficiency_pct",
+          ">=",
+          90
+        ]
+      ],
+      "group": "fd-eff-ok",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You were asleep for {sleep_efficiency_pct}% of your time in bed, which is a good sign."
+    },
+    {
+      "id": "FD-09",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "social_jetlag_h",
+          ">=",
+          1.5
+        ]
+      ],
+      "group": "fd-jetlag",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep on free days was centred {social_jetlag_h} hours later than on workdays. It's a bit like flying across time zones every weekend."
+    },
+    {
+      "id": "FD-10",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "midpoint_free_h",
+          ">=",
+          5.5
+        ]
+      ],
+      "group": "fd-mid-late",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "When no alarm wakes you, the middle of your sleep falls at about {midpoint_free}, later than for most adults."
+    },
+    {
+      "id": "FD-11",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "wake_free_h",
+          ">=",
+          9.5
+        ]
+      ],
+      "group": "fd-wake-gap",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "On free days you woke at about {wake_free}, compared with {wake_work} on workdays."
+    },
+    {
+      "id": "FD-12",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "poor_nights_free",
+          "==",
+          0
+        ],
+        [
+          "poor_nights",
+          ">=",
+          3
+        ]
+      ],
+      "group": "fd-free-good",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your free nights were good, so the difficulty is the timing of your sleep, not your ability to sleep."
+    },
+    {
+      "id": "FD-13",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "poor_nights_free",
+          ">=",
+          1
+        ]
+      ],
+      "group": "fd-free-poor",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep was also broken on nights without an alarm, so this isn't only about early starts."
+    },
+    {
+      "id": "FD-14",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "midpoint_sd_h",
+          ">",
+          1
+        ]
+      ],
+      "group": "fd-irregular",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your sleep times varied a lot from night to night, by about {midpoint_sd_h} hours."
+    },
+    {
+      "id": "FD-15",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "midpoint_sd_h",
+          "<=",
+          0.5
+        ]
+      ],
+      "group": "fd-regular",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You kept very regular sleep times this week."
+    },
+    {
+      "id": "FD-16",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_daylight_min",
+          "<",
+          30
+        ]
+      ],
+      "group": "fd-daylight-low",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You spent about {avg_daylight_min} minutes a day in daylight. Morning daylight is the strongest signal for setting your body clock."
+    },
+    {
+      "id": "FD-17",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_daylight_min",
+          ">=",
+          60
+        ]
+      ],
+      "group": "fd-daylight-ok",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You got about {avg_daylight_min} minutes of daylight a day, which helps keep your body clock steady."
+    },
+    {
+      "id": "FD-18",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_steps",
+          "<",
+          6000
+        ]
+      ],
+      "group": "fd-steps-low",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You averaged {avg_steps} steps a day. More daytime activity helps build the sleep pressure that carries you through the night."
+    },
+    {
+      "id": "FD-19",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "late_caffeine_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-caffeine",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You had caffeine late in the day on {late_caffeine_days} days. Its effect can last six hours or more."
+    },
+    {
+      "id": "FD-20",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "alcohol_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-alcohol",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You had alcohol on {alcohol_days} evenings. It can help you drop off but tends to break up sleep later in the night."
+    },
+    {
+      "id": "FD-21",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "nap_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-naps",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You napped on {nap_days} days, which can make it harder to fall asleep at night."
+    },
+    {
+      "id": "FD-22",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "stress_avg",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-stress",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your diary mentioned stress on most days this week, which often shows up as a busy mind at night."
+    },
+    {
+      "id": "FD-23",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "low_mood_avg",
+          ">=",
+          1.5
+        ]
+      ],
+      "group": "fd-mood",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your diary suggests your mood has been low this week. If that lasts two weeks or more, it's worth talking to your GP."
+    },
+    {
+      "id": "FD-24",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "hot_flush_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-hotflush",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You mentioned hot flushes or night sweats on {hot_flush_days} days. They often wake people and are worth discussing with your GP."
+    },
+    {
+      "id": "FD-25",
+      "version": 1,
+      "section": "finding",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "reflux_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "fd-reflux",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You mentioned heartburn or reflux on {reflux_days} days. A pharmacist can advise, and eating earlier in the evening often helps."
+    },
+    {
+      "id": "BC-01",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-wake",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Get up no later than {start_wake} tomorrow, then {shift_min} minutes earlier each day until you reach {target_wake}."
+    },
+    {
+      "id": "BC-02",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-wake",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Move your wake-up time {shift_min} minutes earlier each morning. Starting at {start_wake}, you'll reach {target_wake} in about {days_to_target} days."
+    },
+    {
+      "id": "BC-03",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-wake",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Your target wake time is {target_wake}. Get there gradually: {start_wake} tomorrow, then {shift_min} minutes earlier each day."
+    },
+    {
+      "id": "BC-04",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-light",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Get bright light from {light_start}. Thirty minutes outdoors is ideal, even on a cloudy day."
+    },
+    {
+      "id": "BC-05",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-light",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Between {light_start} and {light_end}, spend time outside or next to a bright window."
+    },
+    {
+      "id": "BC-06",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-light",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Morning light pulls your body clock earlier. Aim for daylight from {light_start}, ideally on a walk."
+    },
+    {
+      "id": "BC-07",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-light-early",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "For now, bright light before {light_start} works less well for you and can even push your clock later, so save the outdoor time for after it."
+    },
+    {
+      "id": "BC-08",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-dim",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "From {dim_from}, dim the lights at home and turn your screen brightness down."
+    },
+    {
+      "id": "BC-09",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-dim",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Bright light late in the evening pushes your clock later. Switch to lamps and night mode from {dim_from}."
+    },
+    {
+      "id": "BC-10",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-dim",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Make {dim_from} your lights-down time: warm lamps, dim screens."
+    },
+    {
+      "id": "BC-11",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-bed",
+      "priority": 4,
+      "conflicts": [
+        "IN-13"
+      ],
+      "cooldown_days": 3,
+      "text": "Go to bed when you feel sleepy rather than by the clock. Forcing an early bedtime usually means lying awake."
+    },
+    {
+      "id": "BC-12",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "social_jetlag_h",
+          ">=",
+          1.5
+        ]
+      ],
+      "group": "bc-weekend",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Keep weekend lie-ins within an hour of your weekday wake time. Long lie-ins undo the week's progress."
+    },
+    {
+      "id": "BC-13",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-weekend",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Plan something you enjoy for weekend mornings. It makes getting up earlier much easier."
+    },
+    {
+      "id": "BC-14",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-exercise",
+      "priority": 6,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "When you can, exercise outdoors in the morning. It adds light and activity at the right time."
+    },
+    {
+      "id": "BC-15",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-patience",
+      "priority": 7,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Expect it to take a week or two. Keep to the wake time even after a poor night."
+    },
+    {
+      "id": "BC-16",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-hold",
+      "priority": 8,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Once you reach {target_wake}, keep it seven days a week."
+    },
+    {
+      "id": "BC-17",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "body_clock"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "bc-melatonin",
+      "priority": 8,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Melatonin can help shift a late body clock, but its timing matters. In the UK it needs a prescription, so ask your GP if progress is slow."
+    },
+    {
+      "id": "IN-01",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-wake",
+      "priority": 1,
+      "conflicts": [
+        "BC-01",
+        "BC-02",
+        "BC-03"
+      ],
+      "cooldown_days": 3,
+      "text": "Get up at {target_wake} every day, including weekends, however you slept."
+    },
+    {
+      "id": "IN-02",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-wake",
+      "priority": 1,
+      "conflicts": [
+        "BC-01",
+        "BC-02",
+        "BC-03"
+      ],
+      "cooldown_days": 3,
+      "text": "A fixed wake time is the anchor of good sleep: {target_wake}, seven days a week."
+    },
+    {
+      "id": "IN-03",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-wake",
+      "priority": 1,
+      "conflicts": [
+        "BC-01",
+        "BC-02",
+        "BC-03"
+      ],
+      "cooldown_days": 3,
+      "text": "Set one alarm for {target_wake} and keep it every day this week."
+    },
+    {
+      "id": "IN-04",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-getup",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "If you've been awake for about {get_up_after_min} minutes, get up and do something calm in dim light. Go back to bed when you feel sleepy."
+    },
+    {
+      "id": "IN-05",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-getup",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Don't lie in bed trying to sleep. If sleep hasn't come within about {get_up_after_min} minutes, get up for a while."
+    },
+    {
+      "id": "IN-06",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-getup",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Keep your bed for sleep. If you're wide awake, move to a chair with a book until you feel drowsy."
+    },
+    {
+      "id": "IN-07",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-winddown",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Start winding down at {wind_down_at}: lights low, screens away, something relaxing."
+    },
+    {
+      "id": "IN-08",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-winddown",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Give yourself an hour before bed with no work or news, starting at {wind_down_at}."
+    },
+    {
+      "id": "IN-09",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-winddown",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "At {wind_down_at}, begin the same calm routine every night, so your body learns the cue."
+    },
+    {
+      "id": "IN-10",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "stress_avg",
+          ">=",
+          1.5
+        ]
+      ],
+      "group": "in-worry",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Around {worry_time}, write down tomorrow's to-do list and anything on your mind, then close the notebook."
+    },
+    {
+      "id": "IN-11",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "stress_avg",
+          ">=",
+          1.5
+        ]
+      ],
+      "group": "in-worry",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Set aside 15 minutes at {worry_time} to note what's worrying you, so it's less likely to surface at night."
+    },
+    {
+      "id": "IN-12",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-clock",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Turn your clock away from you. Checking the time at night tends to make waking worse."
+    },
+    {
+      "id": "IN-13",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-sleepy",
+      "priority": 5,
+      "conflicts": [
+        "BC-11"
+      ],
+      "cooldown_days": 3,
+      "text": "Go to bed when you feel sleepy, not just tired."
+    },
+    {
+      "id": "IN-14",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "alcohol_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "in-alcohol",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Try alcohol-free evenings this week. The second half of the night is often less broken without it."
+    },
+    {
+      "id": "IN-15",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "nap_days",
+          ">=",
+          1
+        ]
+      ],
+      "group": "in-naps",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Skip naps this week if you can, so sleep pressure builds for the night."
+    },
+    {
+      "id": "IN-16",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-bedroom",
+      "priority": 6,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Keep the bedroom cool, dark and quiet. A slightly cooler room helps you stay asleep."
+    },
+    {
+      "id": "IN-17",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-breathing",
+      "priority": 6,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "If you wake and can't settle, try slow breathing for a few minutes, breathing out for longer than you breathe in."
+    },
+    {
+      "id": "IN-18",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-patience",
+      "priority": 7,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Expect some rough nights at first. This routine works over weeks, not single nights."
+    },
+    {
+      "id": "IN-19",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-catchup",
+      "priority": 5,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "After a bad night, avoid lying in late to catch up. It makes the next night harder."
+    },
+    {
+      "id": "IN-20",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "insomnia"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "in-gp",
+      "priority": 8,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "If poor sleep has lasted three months or more, ask your GP about CBT for insomnia (CBT-I), the recommended first treatment."
+    },
+    {
+      "id": "HB-01",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "late_caffeine_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-caffeine",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Have your last coffee or tea before {caffeine_cutoff}."
+    },
+    {
+      "id": "HB-02",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "late_caffeine_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-caffeine",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "After {caffeine_cutoff}, swap coffee for decaf or herbal tea."
+    },
+    {
+      "id": "HB-03",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "alcohol_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-alcohol",
+      "priority": 2,
+      "conflicts": [
+        "IN-14"
+      ],
+      "cooldown_days": 3,
+      "text": "Keep alcohol to earlier in the evening, or skip it on work nights."
+    },
+    {
+      "id": "HB-04",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "nap_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-naps",
+      "priority": 2,
+      "conflicts": [
+        "IN-15"
+      ],
+      "cooldown_days": 3,
+      "text": "If you need a nap, keep it under 20 minutes and before 3pm."
+    },
+    {
+      "id": "HB-05",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_daylight_min",
+          "<",
+          30
+        ]
+      ],
+      "group": "hb-daylight",
+      "priority": 2,
+      "conflicts": [
+        "BC-04",
+        "BC-05",
+        "BC-06"
+      ],
+      "cooldown_days": 3,
+      "text": "Aim for at least 30 minutes of daylight a day, ideally in the morning."
+    },
+    {
+      "id": "HB-06",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_daylight_min",
+          "<",
+          30
+        ]
+      ],
+      "group": "hb-daylight",
+      "priority": 2,
+      "conflicts": [
+        "BC-04",
+        "BC-05",
+        "BC-06"
+      ],
+      "cooldown_days": 3,
+      "text": "A morning walk counts twice: daylight for your body clock and activity for your sleep."
+    },
+    {
+      "id": "HB-07",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_steps",
+          "<",
+          6000
+        ]
+      ],
+      "group": "hb-steps",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Add a 20-minute walk to your day. Regular activity tends to deepen sleep."
+    },
+    {
+      "id": "HB-08",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "stress_avg",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-stress",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Before bed, try a short calming practice such as slow breathing or a body scan."
+    },
+    {
+      "id": "HB-09",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "stress_avg",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-stress",
+      "priority": 2,
+      "conflicts": [
+        "IN-10",
+        "IN-11"
+      ],
+      "cooldown_days": 3,
+      "text": "On stressful days, a few lines in a journal before bed can help clear your head."
+    },
+    {
+      "id": "HB-10",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "reflux_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-reflux",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Finish your evening meal at least three hours before bed."
+    },
+    {
+      "id": "HB-11",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "hot_flush_days",
+          ">=",
+          2
+        ]
+      ],
+      "group": "hb-hotflush",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "A cooler bedroom, light bedding and layers you can take off may help with night-time hot flushes."
+    },
+    {
+      "id": "HB-12",
+      "version": 1,
+      "section": "habit",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "midpoint_sd_h",
+          ">",
+          1
+        ]
+      ],
+      "group": "hb-regular",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Try to keep your bed and wake times within an hour of each other every day."
+    },
+    {
+      "id": "HY-01",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hy-wake",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Keep your wake time steady, weekends included. It's the habit that protects good sleep most."
+    },
+    {
+      "id": "HY-02",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hy-keep",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Keep doing what works: regular times, daylight during the day and a calm hour before bed."
+    },
+    {
+      "id": "HY-03",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "social_jetlag_h",
+          ">=",
+          1
+        ]
+      ],
+      "group": "hy-weekend",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Your weekend lie-ins are a little long. Keeping them within an hour makes Monday mornings easier."
+    },
+    {
+      "id": "HY-04",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hy-light",
+      "priority": 3,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Morning daylight is still your best ally, so keep it up."
+    },
+    {
+      "id": "HY-05",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hy-adjust",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "If your sleep changes, for example with stress or travel, the app will spot it and adjust."
+    },
+    {
+      "id": "HY-06",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "avg_total_sleep_h",
+          "<",
+          7
+        ]
+      ],
+      "group": "hy-more",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "You could aim for a little more sleep. Starting your wind-down 15 to 20 minutes earlier is an easy first step."
+    },
+    {
+      "id": "HY-07",
+      "version": 1,
+      "section": "action",
+      "outcomes": [
+        "healthy"
+      ],
+      "requires_all": false,
+      "when": [],
+      "group": "hy-notice",
+      "priority": 4,
+      "conflicts": [],
+      "cooldown_days": 3,
+      "text": "Notice what your best nights have in common, and repeat it."
+    },
+    {
+      "id": "PG-01",
+      "version": 1,
+      "section": "progress",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "delta_latency_min",
+          "<=",
+          -10
+        ]
+      ],
+      "group": "pg-latency",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You're falling asleep {delta_latency_abs} minutes faster than in your first week."
+    },
+    {
+      "id": "PG-02",
+      "version": 1,
+      "section": "progress",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "delta_waso_min",
+          "<=",
+          -10
+        ]
+      ],
+      "group": "pg-waso",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You spent {delta_waso_abs} fewer minutes awake at night than in your first week."
+    },
+    {
+      "id": "PG-03",
+      "version": 1,
+      "section": "progress",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "delta_midpoint_free_h",
+          "<=",
+          -0.5
+        ]
+      ],
+      "group": "pg-midpoint",
+      "priority": 1,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "Your free-day sleep has moved {delta_midpoint_free_abs} hours earlier since you started."
+    },
+    {
+      "id": "PG-04",
+      "version": 1,
+      "section": "progress",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "adherence_days",
+          ">=",
+          5
+        ]
+      ],
+      "group": "pg-adherence",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "You followed your plan on {adherence_days} of 7 days. That consistency is what makes it work."
+    },
+    {
+      "id": "PG-05",
+      "version": 1,
+      "section": "progress",
+      "outcomes": [
+        "any"
+      ],
+      "requires_all": false,
+      "when": [
+        [
+          "adherence_days",
+          "<=",
+          2
+        ]
+      ],
+      "group": "pg-adherence-low",
+      "priority": 2,
+      "conflicts": [],
+      "cooldown_days": 0,
+      "text": "This week was harder to stick to. For the next seven days, pick just one action."
+    }
+  ]
+}
