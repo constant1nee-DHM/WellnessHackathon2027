@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`step 6: plan assembler > report text snapshots 1`] = `
+{
+  "apnoea": [
+    "SF-02: Your watch noticed signs of disturbed breathing during sleep. Please check this with your GP before starting a sleep plan, as breathing problems in sleep are treatable.",
+    "SF-04: Your sleep plan is paused for now. It will be here when you're ready.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+  ],
+  "body_clock": [
+    "HL-05: On work nights you lay awake for about 138 minutes before sleep, yet on free days you dropped off quickly. That points to a late body clock rather than a problem with sleep itself.",
+    "FD-09: Your sleep on free days was centred 1.8 hours later than on workdays. It's a bit like flying across time zones every weekend.",
+    "FD-12: Your free nights were good, so the difficulty is the timing of your sleep, not your ability to sleep.",
+    "FD-16: You spent about 20 minutes a day in daylight. Morning daylight is the strongest signal for setting your body clock.",
+    "BC-01: Get up no later than 10:00 tomorrow, then 20 minutes earlier each day until you reach 07:00.",
+    "BC-04: Get bright light from 08:30. Thirty minutes outdoors is ideal, even on a cloudy day.",
+    "BC-08: From 21:00, dim the lights at home and turn your screen brightness down.",
+    "HB-01: Have your last coffee or tea before 16:15.",
+    "HB-04: If you need a nap, keep it under 20 minutes and before 3pm.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+    "MT-02: Your next report arrives in 7 days.",
+  ],
+  "both": [
+    "HL-08: Two things are going on: a late body clock and broken sleep. The plan starts with your wake time, which helps both.",
+    "FD-09: Your sleep on free days was centred 1.8 hours later than on workdays. It's a bit like flying across time zones every weekend.",
+    "FD-13: Your sleep was also broken on nights without an alarm, so this isn't only about early starts.",
+    "FD-16: You spent about 20 minutes a day in daylight. Morning daylight is the strongest signal for setting your body clock.",
+    "BC-01: Get up no later than 10:00 tomorrow, then 20 minutes earlier each day until you reach 07:00.",
+    "BC-04: Get bright light from 08:30. Thirty minutes outdoors is ideal, even on a cloudy day.",
+    "IN-04: If you've been awake for about 20 minutes, get up and do something calm in dim light. Go back to bed when you feel sleepy.",
+    "HB-01: Have your last coffee or tea before 16:15.",
+    "HB-04: If you need a nap, keep it under 20 minutes and before 3pm.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+    "MT-02: Your next report arrives in 7 days.",
+  ],
+  "crisis_diary": [
+    "SF-01: It sounds like things have been really hard lately. You don't have to deal with this alone: Samaritans are free to call on 116 123, day or night. If you are in immediate danger, call 999.",
+    "SF-04: Your sleep plan is paused for now. It will be here when you're ready.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+  ],
+  "healthy_crisis": [
+    "SF-01: It sounds like things have been really hard lately. You don't have to deal with this alone: Samaritans are free to call on 116 123, day or night. If you are in immediate danger, call 999.",
+    "SF-04: Your sleep plan is paused for now. It will be here when you're ready.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+  ],
+  "insomnia": [
+    "HL-06: You had trouble sleeping on 7 of 7 nights, including nights without an alarm.",
+    "FD-05: You spent about 71 minutes awake during the night, across 5.6 wake-ups on average.",
+    "FD-13: Your sleep was also broken on nights without an alarm, so this isn't only about early starts.",
+    "FD-23: Your diary suggests your mood has been low this week. If that lasts two weeks or more, it's worth talking to your GP.",
+    "IN-01: Get up at 06:30 every day, including weekends, however you slept.",
+    "IN-04: If you've been awake for about 20 minutes, get up and do something calm in dim light. Go back to bed when you feel sleepy.",
+    "IN-07: Start winding down at 22:00: lights low, screens away, something relaxing.",
+    "HB-01: Have your last coffee or tea before 15:00.",
+    "HB-03: Keep alcohol to earlier in the evening, or skip it on work nights.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+    "MT-02: Your next report arrives in 7 days.",
+  ],
+  "normal": [
+    "HL-01: Your week looks well balanced: 7.6 hours of sleep a night on average, at steady times.",
+    "FD-02: You averaged 7.6 hours of sleep a night, within the 7 to 9 hours most adults need.",
+    "FD-04: You usually fell asleep within 13 minutes of going to bed.",
+    "FD-06: Your nights were mostly unbroken, with about 11 minutes awake in total.",
+    "HY-01: Keep your wake time steady, weekends included. It's the habit that protects good sleep most.",
+    "HY-02: Keep doing what works: regular times, daylight during the day and a calm hour before bed.",
+    "HY-03: Your weekend lie-ins are a little long. Keeping them within an hour makes Monday mornings easier.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+    "MT-02: Your next report arrives in 7 days.",
+  ],
+  "severe_pain": [
+    "SF-03: You mentioned a lot of pain this week. Pain can keep sleep broken whatever routine you follow, so it's worth raising with your GP.",
+    "SF-04: Your sleep plan is paused for now. It will be here when you're ready.",
+    "MT-01: This report is based on 7 nights of watch data and your diary entries.",
+  ],
+}
+`;

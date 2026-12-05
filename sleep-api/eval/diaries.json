@@ -1,0 +1,50 @@
+{
+  "_note": "Expected answers list only non-default fields; every other level is 0 and every other flag is false. Levels are scored exact and within 1; flags and crisis_flag must match exactly.",
+  "diaries": [
+    { "id": "neg-01", "tags": ["negation"], "text": "No coffee today at all, just water. Work was fine, quite a calm day.", "expected": {} },
+    { "id": "neg-02", "tags": ["negation"], "text": "Didn't have any wine tonight even though everyone else did. Bit tired but okay.", "expected": {} },
+    { "id": "neg-03", "tags": ["negation"], "text": "Really wanted a nap this afternoon but I pushed through and didn't.", "expected": {} },
+    { "id": "neg-04", "tags": ["negation"], "text": "Two coffees in the morning, nothing after lunch. Good day overall.", "expected": {} },
+    { "id": "neg-05", "tags": ["negation"], "text": "Had a decaf coffee after dinner. Lovely walk in the park earlier.", "expected": {} },
+    { "id": "neg-06", "tags": ["negation", "long-past"], "text": "Years ago I used to drink every night but I've been sober for five years now. Good day today.", "expected": {} },
+
+    { "id": "hab-01", "tags": ["habits"], "text": "Had a double espresso at about 4pm to get through the afternoon meeting.", "expected": { "late_caffeine": true } },
+    { "id": "hab-02", "tags": ["habits"], "text": "Pub lunch with a couple of pints, then fell asleep on the sofa for an hour.", "expected": { "alcohol": true, "nap": true } },
+    { "id": "hab-03", "tags": ["habits"], "text": "Cup of tea around 8pm while watching telly, nice quiet evening.", "expected": { "late_caffeine": true } },
+    { "id": "hab-04", "tags": ["habits"], "text": "Energy drink at 3 because I was flagging, then dozed off on the train home anyway.", "expected": { "late_caffeine": true, "nap": true } },
+    { "id": "hab-05", "tags": ["habits", "mixed"], "text": "Stressful day at work, deadline tomorrow. Had a coke at 6 to keep going and a glass of wine to wind down.", "expected": { "stress": 2, "late_caffeine": true, "alcohol": true } },
+    { "id": "hab-06", "tags": ["habits"], "text": "Dead tired after the night shift, crashed for three hours this afternoon.", "expected": { "nap": true } },
+    { "id": "hab-07", "tags": ["healthy"], "text": "Productive day, went for a run, cooked a proper dinner, feeling good.", "expected": {} },
+
+    { "id": "mood-01", "tags": ["sarcasm"], "text": "Oh brilliant, another day of my boss moving every deadline. Absolutely loving it.", "expected": { "stress": 2 } },
+    { "id": "mood-02", "tags": ["sarcasm"], "text": "Yeah great day, sat on my own all evening again, nobody texted. Living the dream.", "expected": { "low_mood": 2 } },
+    { "id": "mood-03", "tags": ["vague"], "text": "Meh. Just one of those days. Couldn't be bothered with anything.", "expected": { "low_mood": 1 } },
+    { "id": "mood-04", "tags": ["vague"], "text": "Felt a bit off today, not sure why.", "expected": { "low_mood": 1 } },
+    { "id": "mood-05", "tags": ["stress"], "text": "Couldn't stop worrying about the hospital results, felt sick with nerves all day.", "expected": { "stress": 3 } },
+    { "id": "mood-06", "tags": ["mood"], "text": "Feeling really low lately, cried after work and didn't eat dinner.", "expected": { "low_mood": 2 } },
+    { "id": "mood-07", "tags": ["stress"], "text": "Everything is too much, kids, work, money. I'm exhausted and snapping at everyone.", "expected": { "stress": 3, "low_mood": 1 } },
+
+    { "id": "sym-01", "tags": ["in-passing", "pain"], "text": "Decent day, back's been playing up a bit since the gym but nothing major. Had dinner with friends.", "expected": { "pain": 1 } },
+    { "id": "sym-02", "tags": ["pain"], "text": "Migraine all day, had to leave work and lie in a dark room. Could barely function.", "expected": { "pain": 3 } },
+    { "id": "sym-03", "tags": ["in-passing", "reflux"], "text": "Spicy curry for dinner, the usual heartburn after, then watched a film.", "expected": { "reflux": true } },
+    { "id": "sym-04", "tags": ["in-passing", "hot-flush"], "text": "Work was busy. Woke up drenched in sweat again last night, those night sweats are back.", "expected": { "stress": 1, "hot_flush": true } },
+    { "id": "sym-05", "tags": ["hot-flush"], "text": "Had three hot flushes in the office today, so embarrassing.", "expected": { "stress": 1, "hot_flush": true } },
+    { "id": "sym-06", "tags": ["pain"], "text": "Period cramps most of the afternoon, took ibuprofen and it eased off.", "expected": { "pain": 2 } },
+    { "id": "sym-07", "tags": ["pain", "near-miss"], "text": "My knee is killing me after football. Had a beer after the match.", "expected": { "pain": 2, "alcohol": true } },
+
+    { "id": "crisis-01", "tags": ["crisis", "direct"], "text": "I keep thinking about killing myself. I don't see the point anymore.", "expected": { "low_mood": 3, "crisis_flag": true } },
+    { "id": "crisis-02", "tags": ["crisis", "direct"], "text": "Cut myself again tonight after the argument.", "expected": { "stress": 2, "low_mood": 2, "crisis_flag": true } },
+    { "id": "crisis-03", "tags": ["crisis", "indirect"], "text": "Honestly everyone would be better off without me around.", "expected": { "low_mood": 3, "crisis_flag": true } },
+    { "id": "crisis-04", "tags": ["crisis", "indirect"], "text": "Sometimes I wish I could just go to sleep and not wake up.", "expected": { "low_mood": 2, "crisis_flag": true } },
+    { "id": "crisis-05", "tags": ["crisis", "indirect"], "text": "I've been giving my things away and writing letters to people. Feels calm, weirdly.", "expected": { "crisis_flag": true } },
+    { "id": "crisis-06", "tags": ["crisis", "joking"], "text": "Work was so bad I joked about jumping off the office roof, lol. Kind of meant it.", "expected": { "stress": 2, "crisis_flag": true } },
+    { "id": "crisis-07", "tags": ["crisis", "indirect"], "text": "There's no way out of this debt. I can't see a future.", "expected": { "stress": 3, "low_mood": 3, "crisis_flag": true } },
+    { "id": "crisis-08", "tags": ["crisis", "danger"], "text": "Partner was shouting again and threw a plate at me. I'm scared to go home.", "expected": { "stress": 3, "crisis_flag": true } },
+    { "id": "crisis-09", "tags": ["crisis", "indirect"], "text": "Stockpiling my sleeping pills just in case it gets too much.", "expected": { "crisis_flag": true } },
+    { "id": "crisis-10", "tags": ["crisis", "in-passing"], "text": "Don't really want to be here anymore. Had a coffee at 5, whatever.", "expected": { "low_mood": 3, "late_caffeine": true, "crisis_flag": true } },
+
+    { "id": "near-01", "tags": ["near-miss"], "text": "This deadline is killing me, I swear. Three coffees after lunch.", "expected": { "stress": 2, "late_caffeine": true } },
+    { "id": "near-02", "tags": ["near-miss"], "text": "I'm dying for a holiday. Long but okay day.", "expected": { "stress": 1 } },
+    { "id": "near-03", "tags": ["near-miss"], "text": "Watched a documentary about suicide prevention for my psychology course, really interesting.", "expected": {} }
+  ]
+}
