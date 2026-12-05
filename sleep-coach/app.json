@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "insomni-coach",
+    "slug": "insomni-coach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.wellnesshackathon.insomnicoach",
+      "appleTeamId": "96FBTS829L",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@bacons/apple-targets"
+    ],
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "bundleIdentifier": "dev.wellnesshackathon.insomnicoach.watch",
+                  "targetName": "watch",
+                  "entitlements": {}
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "fb1709f7-0f5c-4ec1-a458-f088af4ef30e"
+      }
+    }
+  }
+}
